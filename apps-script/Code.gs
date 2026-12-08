@@ -20,6 +20,12 @@ var FORM_TITLE = 'AI Coaching · Pre-Session Survey (Mareike Jens)';
  * Conditional questions (q4a, q4b, q12a) exist as non-required items here —
  * the HTML front end owns the show/hide logic and simply omits them
  * from the payload when hidden.
+ *
+ * q2, q10 and q11 were dropped from the page, so they are gone here too.
+ * Titles keep their original numbers on purpose: doPost finds each Form item
+ * by its title, so renaming a title here breaks the mapping for the live Form.
+ * The live Form still has the three old items; they hold answers from before
+ * the drop, so leave them in place.
  */
 var QUESTIONS = [
   { key: 'name', title: '00 · Your name', type: 'text', required: true },
@@ -31,11 +37,6 @@ var QUESTIONS = [
     choices: ['Google Workspace (Gmail, Drive, Docs)', 'Microsoft 365 (Outlook, Teams, Word, Excel)', 'Slack',
               'Notion', 'Asana', 'Linear', 'Trello', 'Ashby (or another HR/ATS tool)'],
     other: true },
-
-  { key: 'q2', title: "02 · For Claude: what's your access?", type: 'mc', required: true,
-    choices: ['Shared login (one account that several people use)', 'Own seat on a Team plan (approx. $25-30/user/month)',
-              'Own seat on an Enterprise plan', 'Personal free account ($0)', 'Personal Pro plan (approx. $20/month)',
-              'Personal Max plan (approx. $100-200/month)', 'Not sure'] },
 
   { key: 'q3', title: '03 · Which Claude surfaces and features have you used?', type: 'checkbox', required: true,
     choices: ['Claude.ai chat in the browser', 'Claude desktop app', 'Claude mobile app', 'Claude Code',
@@ -60,10 +61,6 @@ var QUESTIONS = [
   { key: 'q8', title: '08 · Show me the real thing: prompt(s), chat share link, or full conversation', type: 'paragraph', required: true },
 
   { key: 'q9', title: "09 · What have you tried that didn't work? What got in the way?", type: 'paragraph', required: true },
-
-  { key: 'q10', title: '10 · How are you currently handling sensitive data when AI is involved?', type: 'paragraph', required: true },
-
-  { key: 'q11', title: '11 · Which recurring, repetitive tasks eat the most time right now? And would you like them automated?', type: 'paragraph', required: true },
 
   { key: 'q12', title: '12 · How well do you understand how models like Claude work under the hood?', type: 'mc', required: true,
     choices: ['I have a solid mental model', "I know the basics but it's fuzzy", "Honestly, it's a black box to me"] },
@@ -135,7 +132,7 @@ function setupForm() {
 
 /**
  * Webhook endpoint. index.html POSTs:
- *   { submittedAt: "...", answers: { name: "...", q1: [...], q2: "...", ... } }
+ *   { submittedAt: "...", answers: { name: "...", q1a: [...], q6: "...", ... } }
  */
 function doPost(e) {
   var incoming = '';
@@ -245,15 +242,12 @@ function testSubmission() {
           name: 'Test Run',
           q1a: ['Claude', 'ChatGPT'],
           q1b: ['Google Workspace (Gmail, Drive, Docs)', 'Slack'],
-          q2: 'Shared login (one account that several people use)',
           q3: ['Claude.ai chat in the browser'],
           q5: ['None'],
           q6: 'Mac',
           q7: 'Test use case.',
           q8: 'Test prompt.',
           q9: 'Test failed attempt.',
-          q10: 'Test data handling.',
-          q11: 'Test tasks.',
           q12: "I know the basics but it's fuzzy",
           q12a: 'A little context along the way is enough',
           q13: 'Test outcome.',
